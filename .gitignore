@@ -1,11 +1,11 @@
-# Dependencies
+# Dependências
 node_modules/
 
-# Build outputs
+# Arquivos gerados no build
 dist/
 build/
 
-# Environment files
+# Arquivos de variáveis de ambiente
 .env
 .env.local
 .env.*.local
@@ -14,10 +14,10 @@ build/
 *.log
 npm-debug.log*
 
-# Coverage & Test outputs
+# Cobertura e saídas de testes
 coverage/
 
-# OS / Editor
+# Sistema operacional e editores
 .DS_Store
 .vscode/
 .idea/

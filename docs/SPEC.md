@@ -1,7 +1,7 @@
-# SalvaDispensa — Spec Principal (AI Spec-Driven Development)
+# SalvaDespensa — Spec Principal (AI Spec-Driven Development)
 
 ## 1. Visão Geral
-O **SalvaDispensa** é uma aplicação web B2C gamificada para controle de despensa e combate ao desperdício de alimentos. O usuário cadastra produtos (manualmente ou via busca em API pública), acompanha datas de validade, recebe sugestões de receitas para itens próximos do vencimento e ganha XP, *streaks* e conquistas ao resgatar alimentos antes de estragarem.
+O **SalvaDespensa** é uma aplicação web B2C gamificada para controle de despensa e combate ao desperdício de alimentos. O usuário cadastra produtos (manualmente ou via busca em API pública), acompanha datas de validade, recebe sugestões de receitas para itens próximos do vencimento e ganha XP, *streaks* e conquistas ao resgatar alimentos antes de estragarem.
 
 ## 2. Objetivos do MVP
 - Reduzir o atrito no cadastro de itens usando integração com **Open Food Facts**.
@@ -39,3 +39,7 @@ O **SalvaDispensa** é uma aplicação web B2C gamificada para controle de despe
 - API valida todos os payloads de entrada com `Zod` e retorna erros estruturados (`400`, `401`, `404`, `409`).
 - A interface React é responsiva, possui estados de *loading*, *empty* e *error* em todas as listas.
 - O cálculo de XP e *badges* é determinístico e auditável via coleção `xpEvents`.
+
+## 6. Convenções de Código
+- **Identificadores em inglês:** nomes de variáveis, constantes, funções, métodos, classes, interfaces, tipos, arquivos e rotas devem ser escritos em inglês.
+- **Comentários em português:** todos os comentários no código (incluindo comentários de linha, bloco e JSDoc) devem ser escritos em português (PT-BR).

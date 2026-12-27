@@ -1,4 +1,4 @@
-# Arquitetura & Modelo de Dados — SalvaDispensa
+# Arquitetura & Modelo de Dados — SalvaDespensa
 
 ## 1. Stack Tecnológica
 - **Monorepo leve:**
@@ -11,7 +11,7 @@
 
 ## 2. Estrutura de Pastas Sugerida
 ```text
-salva-dispensa/
+salva-despensa/
 ├── apps/
 │   ├── api/
 │   │   ├── src/

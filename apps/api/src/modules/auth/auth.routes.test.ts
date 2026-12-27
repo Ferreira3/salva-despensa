@@ -9,7 +9,7 @@ import {
 import { UserModel } from './user.model.js';
 
 const TEST_MONGODB_URI =
-  process.env.TEST_MONGODB_URI ?? 'mongodb://localhost:27017/salva-dispensa-test';
+  process.env.TEST_MONGODB_URI ?? 'mongodb://localhost:27017/salva-despensa-test';
 
 describe('Auth & Health API (Phase 1)', () => {
   let app: FastifyInstance;

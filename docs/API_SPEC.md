@@ -1,4 +1,4 @@
-# Contratos de API — SalvaDispensa
+# Contratos de API — SalvaDespensa
 
 Base URL local: `http://localhost:3333/api`
 

@@ -1,4 +1,4 @@
-# 🥗 SalvaDispensa
+# 🥗 SalvaDespensa
 
 Aplicação web full-stack gamificada para controle de despensa e combate ao desperdício de alimentos. Cadastre produtos manualmente ou via **Open Food Facts**, acompanhe datas de validade, descubra receitas reais com o que está perto de vencer (**TheMealDB**) e ganhe **XP**, níveis, *streaks* e conquistas ao resgatar alimentos antes de estragarem.
 
@@ -39,7 +39,7 @@ flowchart LR
 ### Estrutura do Projeto
 
 ```text
-salva-dispensa/
+salva-despensa/
 ├── apps/
 │   ├── api/
 │   │   ├── src/
@@ -47,7 +47,10 @@ salva-dispensa/
 │   │   │   ├── lib/           # AppError, helpers JWT
 │   │   │   ├── middlewares/   # autenticação JWT e error handler global
 │   │   │   ├── modules/
-│   │   │   │   └── auth/      # schema users, serviço, rotas e testes
+│   │   │   │   ├── auth/         # schema users, serviço, rotas e testes
+│   │   │   │   ├── pantry/       # schema pantryItems, CRUD, consume/discard e testes
+│   │   │   │   ├── gamification/ # schema xpEvents, regras XP/streak/badges e perfil
+│   │   │   │   └── dashboard/    # agregação MongoDB para resumo e itens urgentes
 │   │   │   ├── app.ts         # factory do servidor Fastify
 │   │   │   └── server.ts      # entrypoint HTTP
 │   │   └── package.json
@@ -70,12 +73,12 @@ Acompanhamento baseado no plano em [`docs/IMPLEMENTATION_PLAN.md`](./docs/IMPLEM
 - [x] Implementar módulo `auth` (`POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` e middleware JWT)
 - [x] Testes automatizados unitários e de integração validados contra MongoDB Docker
 
-### ⬜ Fase 2 — Despensa & Gamificação Core
-- [ ] Criar schemas `pantryItems` e `xpEvents` com índices
-- [ ] Implementar `GamificationService` seguindo `docs/GAMIFICATION.md`
-- [ ] Implementar CRUD de `pantry` (incluindo edição `PATCH /pantry/:id`, `consume` idempotente e `discard`)
-- [ ] Implementar `GET /api/dashboard/summary` com agregação do MongoDB e `GET /api/gamification/profile`
-- [ ] Testes unitários e de integração da Fase 2
+### ✅ Fase 2 — Despensa & Gamificação Core
+- [x] Criar schemas `pantryItems` e `xpEvents` com índices
+- [x] Implementar `GamificationService` seguindo `docs/GAMIFICATION.md`
+- [x] Implementar CRUD de `pantry` (incluindo edição `PATCH /pantry/:id`, `consume` idempotente e `discard`)
+- [x] Implementar `GET /api/dashboard/summary` com agregação do MongoDB e `GET /api/gamification/profile`
+- [x] Testes unitários e de integração da Fase 2
 
 ### ⬜ Fase 3 — Integrações com APIs Públicas
 - [ ] Implementar `GET /api/catalog/search?q=` integrando com **Open Food Facts** (com timeout de 5s e tratamento de erro)
@@ -153,6 +156,14 @@ Base URL local: `http://localhost:3333/api`
 | `POST` | `/auth/register` | Pública | Cadastro de usuário e emissão de JWT (`201` / `409`) |
 | `POST` | `/auth/login` | Pública | Autenticação por e-mail/senha (`200` / `401`) |
 | `GET` | `/auth/me` | Bearer JWT | Dados públicos do usuário autenticado (`200` / `401`) |
+| `GET` | `/pantry` | Bearer JWT | Lista itens da despensa (`status`, `category`, `sort`) |
+| `POST` | `/pantry` | Bearer JWT | Cadastra novo item na despensa (`201`) |
+| `PATCH` | `/pantry/:id` | Bearer JWT | Edita campos de um item ativo (`200` / `404` / `409`) |
+| `PATCH` | `/pantry/:id/consume` | Bearer JWT | Consome item (idempotente), calcula XP/nível/streak/badges (`200` / `409`) |
+| `PATCH` | `/pantry/:id/discard` | Bearer JWT | Descarta item e reseta o streak (`200` / `409`) |
+| `DELETE` | `/pantry/:id` | Bearer JWT | Remove item definitivamente sem alterar XP ou streak (`204`) |
+| `GET` | `/dashboard/summary` | Bearer JWT | Resumo gamificado e contadores agregados via MongoDB (`200`) |
+| `GET` | `/gamification/profile` | Bearer JWT | Status das badges do MVP e histórico recente de `xpEvents` (`200`) |
 
 ---
 

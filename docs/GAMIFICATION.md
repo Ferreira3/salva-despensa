@@ -1,4 +1,4 @@
-# Regras de Gamificação — SalvaDispensa
+# Regras de Gamificação — SalvaDespensa
 
 ## 1. Pontuação de XP (Resgate de Itens)
 Ao marcar um item `active` como `consumed`:

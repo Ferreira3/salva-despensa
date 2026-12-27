@@ -4,6 +4,9 @@ import { isDatabaseConnected } from './config/database.js';
 import { env } from './config/env.js';
 import { errorHandler } from './middlewares/error-handler.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
+import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
+import { gamificationRoutes } from './modules/gamification/gamification.routes.js';
+import { pantryRoutes } from './modules/pantry/pantry.routes.js';
 
 export interface BuildAppOptions {
   logger?: boolean;
@@ -42,6 +45,9 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   });
 
   await app.register(authRoutes, { prefix: '/api/auth' });
+  await app.register(pantryRoutes, { prefix: '/api/pantry' });
+  await app.register(gamificationRoutes, { prefix: '/api/gamification' });
+  await app.register(dashboardRoutes, { prefix: '/api/dashboard' });
 
   return app;
 }

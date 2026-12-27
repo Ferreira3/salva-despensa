@@ -8,7 +8,7 @@ const envSchema = z.object({
   MONGODB_URI: z
     .string()
     .min(1, 'MONGODB_URI é obrigatória')
-    .default('mongodb://localhost:27017/salva-dispensa'),
+    .default('mongodb://localhost:27017/salva-despensa'),
   JWT_SECRET: z
     .string()
     .min(16, 'JWT_SECRET deve ter pelo menos 16 caracteres'),
