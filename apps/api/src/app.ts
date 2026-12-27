@@ -1,0 +1,47 @@
+import cors from '@fastify/cors';
+import Fastify, { type FastifyInstance } from 'fastify';
+import { isDatabaseConnected } from './config/database.js';
+import { env } from './config/env.js';
+import { errorHandler } from './middlewares/error-handler.js';
+import { authRoutes } from './modules/auth/auth.routes.js';
+
+export interface BuildAppOptions {
+  logger?: boolean;
+}
+
+export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyInstance> {
+  const app = Fastify({
+    logger: options.logger ?? env.NODE_ENV !== 'test',
+  });
+
+  const allowedOrigins = env.CORS_ORIGIN.split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  await app.register(cors, {
+    origin: allowedOrigins.length > 0 ? allowedOrigins : true,
+    credentials: true,
+  });
+
+  app.setErrorHandler(errorHandler);
+
+  app.setNotFoundHandler((_request, reply) => {
+    return reply.status(404).send({
+      error: {
+        code: 'NOT_FOUND',
+        message: 'Rota não encontrada.',
+      },
+    });
+  });
+
+  app.get('/api/health', async () => {
+    return {
+      status: 'ok',
+      database: isDatabaseConnected() ? 'connected' : 'disconnected',
+    };
+  });
+
+  await app.register(authRoutes, { prefix: '/api/auth' });
+
+  return app;
+}

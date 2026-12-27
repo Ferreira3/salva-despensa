@@ -1,0 +1,18 @@
+{
+  "name": "salva-dispensa",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=apps/api",
+    "build:api": "npm run build --workspace=apps/api",
+    "test:api": "npm run test --workspace=apps/api",
+    "test:api:unit": "npm run test:unit --workspace=apps/api",
+    "test:api:integration": "npm run test:integration --workspace=apps/api",
+    "typecheck:api": "npm run typecheck --workspace=apps/api",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down"
+  }
+}
