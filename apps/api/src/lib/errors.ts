@@ -5,6 +5,7 @@ export type ErrorCode =
   | 'NOT_FOUND'
   | 'CONFLICT'
   | 'BAD_REQUEST'
+  | 'SERVICE_UNAVAILABLE'
   | 'INTERNAL_SERVER_ERROR';
 
 export class AppError extends Error {
@@ -43,5 +44,9 @@ export class AppError extends Error {
 
   static conflict(message: string): AppError {
     return new AppError(409, 'CONFLICT', message);
+  }
+
+  static serviceUnavailable(message = 'Serviço externo temporariamente indisponível.'): AppError {
+    return new AppError(503, 'SERVICE_UNAVAILABLE', message);
   }
 }

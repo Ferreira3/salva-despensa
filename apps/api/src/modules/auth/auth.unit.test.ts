@@ -85,4 +85,56 @@ describe('Auth Unit Tests (Schemas, JWT & Error Handling)', () => {
       await app.close();
     }
   });
+
+  it('allows CORS preflight requests for PATCH and DELETE methods', async () => {
+    const app = await buildApp({ logger: false });
+    await app.ready();
+
+    try {
+      // Preflight de PATCH (ex.: consumir/editar item da despensa)
+      const patchPreflight = await app.inject({
+        method: 'OPTIONS',
+        url: '/api/pantry/507f1f77bcf86cd799439011/consume',
+        headers: {
+          origin: 'http://localhost:5173',
+          'access-control-request-method': 'PATCH',
+          'access-control-request-headers': 'authorization,content-type',
+        },
+      });
+
+      expect(patchPreflight.statusCode).toBe(204);
+      expect(patchPreflight.headers['access-control-allow-origin']).toBe(
+        'http://localhost:5173',
+      );
+      expect(patchPreflight.headers['access-control-allow-credentials']).toBe(
+        'true',
+      );
+      const allowedMethods = String(
+        patchPreflight.headers['access-control-allow-methods'] ?? '',
+      )
+        .split(',')
+        .map((method) => method.trim());
+      expect(allowedMethods).toEqual(
+        expect.arrayContaining(['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']),
+      );
+
+      // Preflight de DELETE (ex.: remover item da despensa)
+      const deletePreflight = await app.inject({
+        method: 'OPTIONS',
+        url: '/api/pantry/507f1f77bcf86cd799439011',
+        headers: {
+          origin: 'http://localhost:5173',
+          'access-control-request-method': 'DELETE',
+          'access-control-request-headers': 'authorization',
+        },
+      });
+
+      expect(deletePreflight.statusCode).toBe(204);
+      expect(deletePreflight.headers['access-control-allow-origin']).toBe(
+        'http://localhost:5173',
+      );
+    } finally {
+      await app.close();
+    }
+  });
 });

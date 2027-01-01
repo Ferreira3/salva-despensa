@@ -49,6 +49,8 @@ salva-despensa/
 │   │   │   ├── modules/
 │   │   │   │   ├── auth/         # schema users, serviço, rotas e testes
 │   │   │   │   ├── pantry/       # schema pantryItems, CRUD, consume/discard e testes
+│   │   │   │   ├── catalog/      # proxy Open Food Facts com timeout e fallback
+│   │   │   │   ├── recipes/      # integração TheMealDB, dicionário PT→EN e recipeCache (TTL 24h)
 │   │   │   │   ├── gamification/ # schema xpEvents, regras XP/streak/badges e perfil
 │   │   │   │   └── dashboard/    # agregação MongoDB para resumo e itens urgentes
 │   │   │   ├── app.ts         # factory do servidor Fastify
@@ -80,11 +82,11 @@ Acompanhamento baseado no plano em [`docs/IMPLEMENTATION_PLAN.md`](./docs/IMPLEM
 - [x] Implementar `GET /api/dashboard/summary` com agregação do MongoDB e `GET /api/gamification/profile`
 - [x] Testes unitários e de integração da Fase 2
 
-### ⬜ Fase 3 — Integrações com APIs Públicas
-- [ ] Implementar `GET /api/catalog/search?q=` integrando com **Open Food Facts** (com timeout de 5s e tratamento de erro)
-- [ ] Criar schema `recipeCache` com índice TTL de 24h
-- [ ] Implementar dicionário interno PT→EN e `GET /api/recipes/suggestions` + detalhes da receita via **TheMealDB**
-- [ ] Testes automatizados das integrações e fallbacks
+### ✅ Fase 3 — Integrações com APIs Públicas
+- [x] Implementar `GET /api/catalog/search?q=` integrando com **Open Food Facts** (com timeout de 5s e tratamento de erro)
+- [x] Criar schema `recipeCache` com índice TTL de 24h
+- [x] Implementar dicionário interno PT→EN e `GET /api/recipes/suggestions` + detalhes da receita via **TheMealDB**
+- [x] Testes automatizados das integrações e fallbacks
 
 ### ⬜ Fase 4 — Frontend React (`apps/web`)
 - [ ] Configurar Vite + React + TypeScript + Tailwind CSS + TanStack Query + React Router
@@ -162,6 +164,9 @@ Base URL local: `http://localhost:3333/api`
 | `PATCH` | `/pantry/:id/consume` | Bearer JWT | Consome item (idempotente), calcula XP/nível/streak/badges (`200` / `409`) |
 | `PATCH` | `/pantry/:id/discard` | Bearer JWT | Descarta item e reseta o streak (`200` / `409`) |
 | `DELETE` | `/pantry/:id` | Bearer JWT | Remove item definitivamente sem alterar XP ou streak (`204`) |
+| `GET` | `/catalog/search?q=` | Bearer JWT | Proxy de busca na Open Food Facts com timeout de 5s e fallback gracioso (`200`) |
+| `GET` | `/recipes/suggestions` | Bearer JWT | Sugere receitas da TheMealDB para até 3 itens urgentes usando cache TTL de 24h (`200`) |
+| `GET` | `/recipes/:externalId` | Bearer JWT | Detalhes completos de uma receita da TheMealDB (`200` / `404` / `503`) |
 | `GET` | `/dashboard/summary` | Bearer JWT | Resumo gamificado e contadores agregados via MongoDB (`200`) |
 | `GET` | `/gamification/profile` | Bearer JWT | Status das badges do MVP e histórico recente de `xpEvents` (`200`) |
 
